@@ -1,0 +1,20 @@
+[
+  {
+    "namn": "Seiko dykarklocka",
+    "beskrivning": "Stål, 42 mm, originalband",
+    "kategori": "Klocka",
+    "typ": "Automatiskt",
+    "skick": 4,
+    "pris": 2400,
+    "bild": "bilder/seiko.jpg"
+  },
+  {
+    "namn": "Analog systemkamera",
+    "beskrivning": "Med 50 mm objektiv, testad med film",
+    "kategori": "Teknik",
+    "typ": "Kamera",
+    "skick": 3,
+    "pris": 1800,
+    "bild": ""
+  }
+]
