@@ -7,7 +7,7 @@ Always build a graphify knowledge graph (`/graphify`) of this repo before answer
 - Shop page for used watches and tech in Lund. The interface is in Swedish.
 - Static site with no build step, served by GitHub Pages from `main`. Use relative paths only.
 - `index.html` holds the page and all CSS. `scen.js` draws the fixed background canvas: one large brass pendulum in front of a train of meshed gears on a brushed back plate, lit by tealights. There is no clock case or dial; the owner asked for the pendulum alone, big enough to be the whole background. `butik.js` renders the stock, the filters and the sell form.
-- One spring-smoothed scroll value drives the scene. The gears add a slow idle turn. The pendulum follows the scroll only, so it rests when the page is still.
+- Scrolling sets which way the mechanism turns and how far, never how fast. The speed is capped at `PACE` (constants at the top of `scen.js`), eases in and out, and the mechanism coasts to rest a few seconds after a long sweep. The owner asked for slow, smooth motion even during fast scrolling, so don't tie the speed to the scroll speed again. The gears add a slow idle turn. The pendulum follows the scroll only, so it rests when the page is still.
 - Metal is drawn to look real: brushed conic gradients whose highlights point at the candles, bevelled edges, cast shadows that fall away from the light, and a multiplied light map. Keep that when changing the scene.
 - On a slow device the scene switches to a lighter mode by itself (`lite` in `scen.js`).
 - The owner adds items by editing `lager.json` on GitHub. Keep its fields as they are: `namn`, `beskrivning`, `kategori`, `typ`, `pris`, `skick`, `bild`. `lager-exempel.json` shows the format.

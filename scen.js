@@ -25,6 +25,12 @@
   let target = 0, cur = 0, vel = 0, idle = 0, lit = running ? 0 : 1, litFrom = 0, clock = 0, lastT = 0, raf = 0;
   let lite = false, pace = 16, counted = 0;   // på en långsam enhet ritas en enklare bild
 
+  // Rörelsens tempo. Scrollen bestämmer åt vilket håll verket går och hur långt, men aldrig hur fort.
+  // PACE är högsta farten, i grader per sekund för ett hjul med 24 kuggar, även vid ett snabbt svep.
+  // PER_PIXEL är hur långt verket ska gå per scrollad pixel, BACKLOG hur mycket som får stå i kö
+  // (resten av ett långt svep släpps), och SWING hur många grader av pendelns sving varje grad ger.
+  const PACE = 30, PER_PIXEL = 0.12, BACKLOG = 80, SWING = 2.4;
+
   // ---------- hjälpmedel ----------
   const seeded = seed => () => {
     seed = seed + 0x6D2B79F5 | 0;
@@ -607,7 +613,7 @@
     // verket ligger en bit bakom pendeln
     ctx.fillStyle = 'rgba(8,6,5,.2)';
     ctx.fillRect(0, 0, W, H);
-    drawPendulum(P.swing * Math.sin(cur * RAD * 2));
+    drawPendulum(P.swing * Math.sin(cur * RAD * SWING));
     drawLedge();
     if (!lite) {
       ctx.fillStyle = grainFill;
@@ -663,9 +669,10 @@
       idle += dt * 6;
       if (!litFrom) litFrom = t;
       lit = Math.min(1, (t - litFrom) / 1800);
-      // fjäder mot scrollens vinkel, samma som förut: styvhet 120, dämpning 18
-      const f = (target - cur) * 120 - vel * 18;
-      vel += f * dt;
+      // Verket går mot scrollens läge i sitt eget tempo. Farten mättas mjukt vid PACE, och den byggs
+      // upp och bromsas in gradvis (kritiskt dämpat), så att inget rycker och inget svänger över.
+      const want = PACE * Math.tanh((target - cur) * 1.5 / PACE);
+      vel += (want - vel) * (1 - Math.exp(-dt * 6));
       cur += vel * dt;
     }
     draw();
@@ -731,14 +738,20 @@
       button.setAttribute('aria-label', on ? 'Pausa rörelsen i bakgrunden' : 'Starta rörelsen i bakgrunden');
       button.title = on ? 'Pausa rörelsen' : 'Starta rörelsen';
     }
-    if (on) kick(); else { lit = 1; litFrom = -1e6; draw(); }
+    if (on) kick(); else { lit = 1; litFrom = -1e6; target = cur; vel = 0; draw(); }
   }
   if (button) button.addEventListener('click', () => setRunning(!running));
   reduced.addEventListener('change', e => setRunning(!e.matches));
 
   buildGrain();
-  addEventListener('scroll', () => { target = scrollY * 0.35; }, { passive: true });
-  target = cur = scrollY * 0.35;
+  // Scrollen lägger till sträcka att gå. Kön är begränsad, så efter ett långt svep går verket lugnt
+  // vidare ett par sekunder och stannar sedan mjukt. När rörelsen är pausad samlas ingenting.
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (running) target = Math.max(cur - BACKLOG, Math.min(cur + BACKLOG, target + (y - lastY) * PER_PIXEL));
+    lastY = y;
+  }, { passive: true });
   new ResizeObserver(resize).observe(canvas);
   resize();
   setRunning(running);

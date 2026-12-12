@@ -18,7 +18,7 @@ Ta bort en vara genom att radera dess block i `lager.json`. Tomt lager = `[]`.
 
 ## Filer
 - `index.html` – sidan och all stil.
-- `scen.js` – bakgrunden: den stora mässingspendeln, kugghjulen och värmeljusen, ritade med kod. Rörelsen följer scrollen.
+- `scen.js` – bakgrunden: den stora mässingspendeln, kugghjulen och värmeljusen, ritade med kod. Rörelsen följer scrollen i ett lugnt tempo. Högsta farten ställs med `PACE` överst i filen.
 - `butik.js` – läser `lager.json`, sköter filtren och skickar verkstadslappen.
 - `lager.json` – lagret. `lager-exempel.json` visar formatet.
 
