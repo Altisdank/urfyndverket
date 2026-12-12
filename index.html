@@ -104,10 +104,14 @@ input,select,textarea{font:16px "Instrument Sans",system-ui,sans-serif;backgroun
 input:hover,select:hover,textarea:hover{border-color:rgba(241,233,218,.55)}
 input::placeholder,textarea::placeholder{color:#9D9385}
 textarea{min-height:104px;resize:vertical}
-input[type=file]{padding:9px 10px}
 .lapp .knapp{justify-self:start}
-.klart{display:none;background:rgba(255,184,104,.14);border:1px solid var(--laga);border-radius:4px;padding:12px 16px;font-weight:600}
-.lapp.skickad .klart{display:block}
+.knapp[aria-disabled=true]{opacity:.6;cursor:progress}
+.hjalp{color:var(--dis);font-size:15px}
+.finstilt{color:var(--dis);font-size:14px}
+.besked{background:rgba(255,184,104,.14);border:1px solid var(--laga);border-radius:4px;padding:12px 16px;font-weight:600}
+.besked:empty{margin-top:-16px;padding:0;border:0}
+.besked.fel{background:rgba(224,112,84,.16);border-color:#EC9A82}
+.lapp.stangd>label,.lapp.stangd>.knapp,.lapp.stangd>.hjalp,.lapp.stangd>.finstilt{display:none}
 
 /* verkstaden */
 .loften{margin:34px 0 0;display:grid}
@@ -173,19 +177,26 @@ footer .spalt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
   <h2 id="sh">Har du något som ligger och samlar damm?</h2>
   <p class="ingress">Vi köper klockor och teknik från privatpersoner, och tar hand om hela lager när ett företag stänger.</p>
   <ol class="steg">
-    <li><strong>Fyll i verkstadslappen</strong><span>Beskriv saken och bifoga några bilder.</span></li>
+    <li><strong>Fyll i verkstadslappen</strong><span>Beskriv saken. Bilder skickar du när vi har svarat.</span></li>
     <li><strong>Få ett bud</strong><span>Vi tittar på den och ger ett pris, helt utan förpliktelser.</span></li>
     <li><strong>Få betalt</strong><span>Säg ja, så hämtar vi, tar emot paketet eller möts upp.</span></li>
   </ol>
-  <form class="lapp" id="sell" novalidate>
+  <form class="lapp" id="sell" action="https://api.web3forms.com/submit" method="post" novalidate>
     <h3>Verkstadslapp</h3>
-    <label>Vad vill du sälja?<input name="vad" required placeholder="T.ex. gammal kamera från farfar"></label>
-    <label>Typ<select name="typ"><option>Klocka</option><option>Teknikpryl</option><option>Ett helt lager (företag)</option></select></label>
-    <label>Skick och historia<textarea name="om" placeholder="Fungerar den? Repor? Finns kartong och kvitto?"></textarea></label>
-    <label>Bilder<input type="file" accept="image/*" multiple></label>
-    <label>Din e-post<input type="email" name="mail" required placeholder="du@exempel.se"></label>
+    <!-- Nyckeln från web3forms.com. Den får stå öppet här: den pekar bara ut vilken brevlåda lappen ska till.
+         Med tomt värde visas lappen som stängd. Fältnamnen nedan blir rubrikerna i mejlet. -->
+    <input type="hidden" name="access_key" value="">
+    <input type="hidden" name="subject" value="Ny verkstadslapp från hemsidan">
+    <input type="hidden" name="from_name" value="Urfyndverket">
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+    <label>Vad vill du sälja?<input name="Sak" required placeholder="T.ex. gammal kamera från farfar"></label>
+    <label>Typ<select name="Typ"><option>Klocka</option><option>Teknikpryl</option><option>Ett helt lager (företag)</option></select></label>
+    <label>Skick och historia<textarea name="Skick och historia" placeholder="Fungerar den? Repor? Finns kartong och kvitto?"></textarea></label>
+    <label>Din e-post<input type="email" name="email" required autocomplete="email" placeholder="du@exempel.se"></label>
+    <p class="hjalp">Bilder skickar du sedan, som svar på vårt mejl.</p>
     <button class="knapp ljus" type="submit">Skicka lappen</button>
-    <p class="klart" role="status">Lappen är mottagen. Du får ett bud på mejlen.</p>
+    <p class="besked" id="besked" role="status"></p>
+    <p class="finstilt">Lappen skickas med tjänsten Web3Forms. Vi använder uppgifterna bara för att svara dig.</p>
   </form>
 </div></section>
 
@@ -206,6 +217,6 @@ footer .spalt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
 {const top=document.getElementById('sidhuvud');const mark=()=>top.classList.toggle('rullad',scrollY>24);addEventListener('scroll',mark,{passive:true});mark()}
 </script>
 <script src="scen.js?v=2" defer></script>
-<script src="butik.js?v=1" defer></script>
+<script src="butik.js?v=2" defer></script>
 </body>
 </html>

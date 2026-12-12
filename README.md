@@ -19,8 +19,16 @@ Ta bort en vara genom att radera dess block i `lager.json`. Tomt lager = `[]`.
 ## Filer
 - `index.html` – sidan och all stil.
 - `scen.js` – bakgrunden: den stora mässingspendeln, kugghjulen och värmeljusen, ritade med kod. Rörelsen följer scrollen.
-- `butik.js` – läser `lager.json` och sköter filtren och verkstadslappen.
+- `butik.js` – läser `lager.json`, sköter filtren och skickar verkstadslappen.
 - `lager.json` – lagret. `lager-exempel.json` visar formatet.
+
+## Verkstadslappen
+Lappen skickas med tjänsten Web3Forms, direkt från besökarens webbläsare till butikens e-post.
+
+- Nyckeln står i `index.html`, i det dolda fältet `access_key`. Den får synas öppet.
+- Tomt värde = lappen visas som stängd ("Verkstadslappen öppnar snart.").
+- Byta adress: hämta en ny nyckel på web3forms.com med den nya adressen och byt ut värdet.
+- Gratisnivån räcker till 250 lappar i månaden och tar inte emot bilder. Bilder skickar kunden som svar på ditt mejl.
 
 ## Egen domän
 När urfyndverket.se är köpt: Settings → Pages → Custom domain → `urfyndverket.se`, och peka domänens DNS mot GitHub Pages.

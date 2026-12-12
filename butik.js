@@ -1,5 +1,5 @@
 // Urfyndverket, butiken.
-// Läser lagret från lager.json, visar varorna, filtrerar dem och tar emot verkstadslappen.
+// Läser lagret från lager.json, visar varorna, filtrerar dem och skickar verkstadslappen.
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -36,10 +36,47 @@
     .then(d => { items = Array.isArray(d) ? d : []; render(); })
     .catch(() => { failed = true; render(); });
 
-  const form = $('sell');
+  // Verkstadslappen skickas med Web3Forms, direkt från webbläsaren. Nyckeln står i det dolda fältet
+  // access_key i index.html. Besökaren får bara veta att lappen är skickad när tjänsten har svarat ja.
+  const form = $('sell'), note = $('besked'), send = form.querySelector('button[type=submit]');
+  const key = form.elements.access_key.value.trim();
+  let sending = false;
+  const say = (text, failed) => { note.textContent = text; note.classList.toggle('fel', !!failed); };
+
+  // Utan nyckel går lappen inte att skicka. Då visas den som stängd i stället för att låtsas ta emot något.
+  if (!key) { form.classList.add('stangd'); say('Verkstadslappen öppnar snart.'); }
+
   form.addEventListener('submit', e => {
     e.preventDefault();
+    if (!key || sending) return;
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    form.classList.add('skickad');
+    const data = Object.fromEntries(new FormData(form));
+    data.subject = 'Ny verkstadslapp: ' + String(data.Sak).trim().slice(0, 60);
+    sending = true;
+    send.setAttribute('aria-disabled', 'true');
+    send.textContent = 'Skickar…';
+    say('');
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 20000);
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+      signal: stop.signal
+    })
+      .then(r => r.json().then(j => r.ok && !!j && j.success === true))
+      .catch(() => false)
+      .then(sent => {
+        clearTimeout(timer);
+        sending = false;
+        send.removeAttribute('aria-disabled');
+        send.textContent = 'Skicka lappen';
+        if (sent) {
+          form.reset();
+          say('Lappen är skickad. Vi svarar på mejlen, och då kan du skicka bilder.');
+        } else {
+          say('Lappen kunde inte skickas. Försök igen om en stund.', true);
+        }
+      });
   });
 })();

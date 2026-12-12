@@ -12,6 +12,7 @@ Always build a graphify knowledge graph (`/graphify`) of this repo before answer
 - On a slow device the scene switches to a lighter mode by itself (`lite` in `scen.js`).
 - The owner adds items by editing `lager.json` on GitHub. Keep its fields as they are: `namn`, `beskrivning`, `kategori`, `typ`, `pris`, `skick`, `bild`. `lager-exempel.json` shows the format.
 - The scene must stop under `prefers-reduced-motion` and when the pause button (`#paus`) is pressed.
+- The sell form (`#sell`) posts to Web3Forms from the browser. Their API refuses non-browser clients (HTTP 403), so test it in a browser, not with curl. The access key is the hidden `access_key` field in `index.html` and is public by design. With an empty key the form shows as closed. Say "Lappen är skickad" only after the service answers `success: true`. The free plan takes no file uploads, so the form has no image field. Never put the owner's e-mail address in the repo.
 
 ## Design rules
 
