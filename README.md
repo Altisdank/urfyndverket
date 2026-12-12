@@ -16,5 +16,11 @@ Fält:
 
 Ta bort en vara genom att radera dess block i `lager.json`. Tomt lager = `[]`.
 
+## Filer
+- `index.html` – sidan och all stil.
+- `scen.js` – bakgrunden: den stora mässingspendeln, kugghjulen och värmeljusen, ritade med kod. Rörelsen följer scrollen.
+- `butik.js` – läser `lager.json` och sköter filtren och verkstadslappen.
+- `lager.json` – lagret. `lager-exempel.json` visar formatet.
+
 ## Egen domän
 När urfyndverket.se är köpt: Settings → Pages → Custom domain → `urfyndverket.se`, och peka domänens DNS mot GitHub Pages.

@@ -3,219 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Urfyndverket</title>
-<meta name="claude:search" content="Konceptstartsida för Urfyndverket, en butik för begagnade klockor och teknikprylar. Sidan ser ut som en verkstadsvägg med hålplatta där kugghjul snurrar när man scrollar och varorna hänger som handskrivna prislappar. Lagret läses från en fil i repot, och besökare kan skicka en verkstadslapp för att sälja sina saker.">
+<title>Urfyndverket – begagnade klockor och teknik</title>
+<meta name="description" content="Begagnade klockor och teknikprylar som har öppnats, testats och prismärkts för hand. Se vad som finns i lager, eller sälj dina egna saker till oss.">
+<meta name="theme-color" content="#0A0807">
+<meta name="claude:search" content="Startsida för Urfyndverket, en butik för begagnade klockor och teknikprylar. Bakgrunden är en stor mässingspendel framför ett verk av kugghjul, upplyst av värmeljus. Pendeln och kugghjulen rör sig när man scrollar. Lagret läses från en fil i repot, och besökare kan fylla i en verkstadslapp för att sälja sina saker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Instrument+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ärlig verkstad, lite busig, aldrig säljig
-   IDEA: sidan är en verkstadsvägg med hålplatta där varor hänger på krokar
-   PICTURE: masonitplatta med hål, kugghjul som drivs av scroll, prislappar i manila som gungar
-   COLOUR and TYPE: masonit, manila, verkstadssvart, snörröd; Saira Stencil (sprayad skylt) + Instrument Sans + Kalam för handskrift
-   LAYOUT: platta i fullbredd högst upp och i lagret, lugna vita band emellan */
-:root{color-scheme:light dark;--board:light-dark(#C4956A,#5A3F2A);--hole:light-dark(#8A6140,#2C1E13);--tag:#F2E3B8;--ink:light-dark(#22201D,#F1EADF);--paper:light-dark(#FBF8F3,#1B1815);--mute:light-dark(#5E564C,#B3A99C);--red:#C8372D;--line:light-dark(#DDD3C4,#3A332B)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* RÖST: ärlig verkstad, lugn och exakt, aldrig säljig
+   IDÉ: man står inne i ett urverk om kvällen, och pendeln svingar i takt med scrollen
+   BILD: en stor mässingspendel framför kugghjul i borstad metall, värmeljus längst ner
+   FÄRG och TYP: sot, mässing, låga, emalj; Bodoni Moda (urtavlans siffror) + Instrument Sans
+   LAYOUT: pendeln hänger kvar till höger, innehållet löper i en spalt till vänster */
+:root{color-scheme:dark;--sot:#0A0807;--rum:rgba(24,19,15,.84);--kant:rgba(201,161,90,.3);--massing:#C9A15A;--laga:#FFB868;--emalj:#F1E9DA;--dis:#BDB2A2;--marg:max(5vw,18px);--spalt:min(700px,calc(58vw - var(--marg) - 20px))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
-a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
-.peg{background-color:var(--board);background-image:radial-gradient(circle at 12px 12px,var(--hole) 0 4px,transparent 4.6px);background-size:24px 24px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--sot);color:var(--emalj);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.012em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--laga);outline-offset:3px;border-radius:3px}
+#scen{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0}
+.topp,main,footer{position:relative;z-index:1}
+.spalt{margin-left:var(--marg);width:var(--spalt)}
+.hoppa{position:absolute;left:-9999px;top:8px;z-index:5;background:var(--laga);color:#1B1206;padding:10px 16px;border-radius:4px;font-weight:600}
+.hoppa:focus{left:8px}
+
+/* sidhuvud */
+.topp{position:fixed;inset:0 0 auto 0;z-index:3;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.topp.rullad{background:rgba(10,8,7,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:rgba(201,161,90,.18)}
+.topp .rad{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:12px var(--marg)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 25px/1 "Bodoni Moda",Georgia,serif;margin-right:auto;min-height:44px}
+.logo svg{width:28px;height:28px;flex:none}
+.meny{display:flex;flex-wrap:wrap;gap:0 24px}
+.meny a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--dis);font-weight:500;font-size:16px;transition:color .15s}
+.meny a:hover{color:var(--emalj)}
+.korg{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--kant);border-radius:4px;text-decoration:none;font-weight:600;font-size:15px;background:rgba(10,8,7,.5);transition:border-color .15s}
+.korg:hover{border-color:var(--massing)}
+#paus{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--kant);border-radius:4px;background:rgba(10,8,7,.5);color:var(--emalj);cursor:pointer;padding:0;transition:border-color .15s}
+#paus:hover{border-color:var(--massing)}
+#paus svg{width:16px;height:16px}
+#paus .spela,#paus[aria-pressed=true] .vila{display:none}
+#paus[aria-pressed=true] .spela{display:block}
+
+/* knappar */
+.knapp{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font:600 16px "Instrument Sans",system-ui,sans-serif;text-decoration:none;border:1px solid var(--kant);color:var(--emalj);background:rgba(10,8,7,.5);cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.knapp:hover{border-color:var(--massing)}
+.knapp:active{transform:translateY(1px)}
+.knapp.ljus{background:var(--laga);border-color:var(--laga);color:#1B1206}
+.knapp.ljus:hover{background:#FFCB8E;border-color:#FFCB8E}
+
+/* första skärmen */
+.hero{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:96px 0 48px}
+.hero h1{font-size:clamp(40px,5.4vw,86px)}
+.ingress{font-size:19px;color:var(--dis);max-width:44ch;margin-top:22px}
+.val{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (prefers-reduced-motion:no-preference){
+  .hero .spalt>*{animation:fram .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero .spalt>:nth-child(2){animation-delay:.12s}
+  .hero .spalt>:nth-child(3){animation-delay:.24s}
+}
+@keyframes fram{from{opacity:0;transform:translateY(14px)}}
+
+/* sektioner */
+main>section:not(.hero){padding:clamp(72px,15vh,170px) 0}
+h2{font-size:clamp(32px,3.7vw,54px)}
+
+/* lagret */
+.rubrikrad{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 24px;margin-bottom:26px}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.filter button{font:600 15px "Instrument Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--kant);background:rgba(10,8,7,.5);color:var(--dis);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.filter button:hover{border-color:var(--massing);color:var(--emalj)}
+.filter button[aria-pressed=true]{background:var(--emalj);border-color:var(--emalj);color:#14100C}
+.varor{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.vara{background:var(--rum);border:1px solid var(--kant);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.vara:hover{border-color:var(--massing);transform:translateY(-2px)}
+.vara img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.vkropp{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vkropp h3{font:600 17px/1.3 "Instrument Sans",system-ui,sans-serif;letter-spacing:0}
+.vkropp p{font-size:15px;line-height:1.45;color:var(--dis)}
+.vmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.vmeta span{font-size:13px;font-weight:500;border:1px solid rgba(241,233,218,.28);border-radius:3px;padding:2px 8px}
+.vpris{font:500 27px/1 "Bodoni Moda",Georgia,serif;color:var(--laga);margin-top:auto;padding-top:12px;white-space:nowrap}
+.tomt{background:var(--rum);border:1px solid var(--kant);border-radius:6px;padding:28px 24px;display:grid;gap:8px}
+.tomt[hidden]{display:none}
+.tomt p{font:500 26px/1.15 "Bodoni Moda",Georgia,serif}
+.tomt a{color:var(--laga);text-underline-offset:4px;width:fit-content;min-height:44px;display:inline-flex;align-items:center}
+
+/* sälj till oss */
+.steg{list-style:none;counter-reset:s;padding:0;margin:34px 0 0;display:grid;gap:18px}
+.steg li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:baseline}
+.steg li::before{content:counter(s,upper-roman);font:500 26px/1 "Bodoni Moda",Georgia,serif;color:var(--massing);grid-row:span 2}
+.steg strong{font-size:18px}
+.steg span{color:var(--dis)}
+.lapp{margin-top:40px;background:var(--rum);border:1px solid var(--kant);border-radius:6px;padding:clamp(20px,3vw,30px);display:grid;gap:16px}
+.lapp h3{font-size:30px;padding-bottom:16px;border-bottom:1px solid var(--kant)}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px "Instrument Sans",system-ui,sans-serif;background:rgba(10,8,7,.7);color:var(--emalj);border:1px solid rgba(241,233,218,.32);border-radius:4px;padding:11px 13px;min-height:48px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:rgba(241,233,218,.55)}
+input::placeholder,textarea::placeholder{color:#9D9385}
+textarea{min-height:104px;resize:vertical}
+input[type=file]{padding:9px 10px}
+.lapp .knapp{justify-self:start}
+.klart{display:none;background:rgba(255,184,104,.14);border:1px solid var(--laga);border-radius:4px;padding:12px 16px;font-weight:600}
+.lapp.skickad .klart{display:block}
+
+/* verkstaden */
+.loften{margin:34px 0 0;display:grid}
+.loften div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--kant)}
+.loften h3{font-size:26px}
+.loften p{color:var(--dis)}
+
+footer{color:var(--dis);font-size:15px}
+footer .spalt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:26px;border-top:1px solid var(--kant)}
+
+/* smal skärm: pendeln hänger kvar bakom, innehållet får en mörk botten att läsas mot */
+@media (max-width:699px){
+  html{scroll-padding-top:16px}
+  .spalt{width:auto;margin-inline:16px}
+  .topp{position:absolute}
+  .topp .rad{gap:0 8px;padding:8px 16px}
+  .logo{font-size:19px;gap:7px}
+  .logo svg{width:24px;height:24px}
+  .meny{order:5;width:100%;gap:0 18px}
+  .meny a{font-size:15px}
+  .korg{padding:0 10px;font-size:14px}
+  .hero{padding-top:132px;align-items:start;background:linear-gradient(to bottom,rgba(8,6,5,.84),rgba(8,6,5,.76) 400px,rgba(8,6,5,0) 540px)}
+  .hero h1{font-size:clamp(32px,10.4vw,46px)}
+  .ingress{font-size:16px;margin-top:16px}
+  .val{gap:10px;margin-top:22px}
+  .knapp{padding:0 14px}
+  main>section:not(.hero){background:rgba(10,8,7,.88);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);margin-top:36vh;padding:56px 0 64px;border-block:1px solid rgba(201,161,90,.18)}
+  main>section:last-of-type{margin-bottom:36vh}
+  footer{background:rgba(10,8,7,.88)}
+  footer .spalt{border-top:0}
+  .loften div{grid-template-columns:1fr}
+  .steg li{grid-template-columns:40px 1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="hoppa" href="#lager">Hoppa till lagret</a>
+<canvas id="scen" role="img" aria-label="En stor mässingspendel framför ett verk av kugghjul, upplyst av värmeljus. Pendeln och kugghjulen rör sig när du scrollar."></canvas>
 
-<style>
-.top{background:#22201D;color:#F1EADF}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-block:14px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:28px/1 "Saira Stencil One",sans-serif}
-.logo svg{width:32px;height:32px}
-.nav{display:flex;flex-wrap:wrap;gap:4px 24px}.nav a{text-decoration:none;color:#CFC6B8;padding:10px 0;font-weight:500}.nav a:hover{color:#fff}
-.cart{background:var(--tag);color:#22201D;border-radius:8px;padding:10px 16px;text-decoration:none;font-weight:600}
-</style>
-<header class="top"><div class="wrap">
-  <a class="logo" href="#"><svg viewBox="-16 -16 32 32" aria-hidden="true"><g id="logog"><path fill="#F2E3B8" d=""/></g><circle r="4" fill="#22201D"/></svg>Urfyndverket</a>
-  <nav class="nav" aria-label="Huvudmeny"><a href="#lager">Klockor</a><a href="#lager">Teknik</a><a href="#salj">Sälj till oss</a><a href="#om">Verkstaden</a></nav>
-  <a class="cart" href="#">Varukorg (0)</a>
+<header class="topp" id="sidhuvud"><div class="rad">
+  <a class="logo" href="#topp"><svg viewBox="-16 -16 32 32" aria-hidden="true"><g id="logohjul"><path fill="#C9A15A" d=""/></g><circle r="4" fill="#0A0807"/></svg>Urfyndverket</a>
+  <nav class="meny" aria-label="Huvudmeny"><a href="#lager" data-f="Klocka">Klockor</a><a href="#lager" data-f="Teknik">Teknik</a><a href="#salj">Sälj till oss</a><a href="#om">Verkstaden</a></nav>
+  <a class="korg" href="#">Varukorg (0)</a>
+  <button id="paus" type="button" aria-pressed="false" aria-label="Pausa rörelsen i bakgrunden" title="Pausa rörelsen"><svg class="vila" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg><svg class="spela" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg></button>
 </div></header>
 
-<style>
-.hero{position:relative;overflow:hidden;color:#22201D;border-bottom:6px solid #22201D}
-.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:32px;align-items:center;padding-block:clamp(36px,6vw,84px)}
-.sign{background:var(--tag);border:3px solid #22201D;border-radius:6px;padding:clamp(22px,3.4vw,40px);box-shadow:8px 10px 0 rgba(34,32,29,.35);transform:rotate(-1.2deg);position:relative}
-.sign::before,.sign::after{content:"";position:absolute;top:-14px;width:14px;height:14px;border-radius:50%;background:#22201D;box-shadow:inset 0 -3px 0 #555}
-.sign::before{left:18px}.sign::after{right:18px}
-.sign h1{font-size:clamp(40px,6vw,72px);color:#22201D}
-.sign p{margin:18px 0 0;font-size:18px;max-width:46ch;color:#3E3830}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:8px;font:600 16px "Instrument Sans",sans-serif;text-decoration:none;border:2.5px solid #22201D;cursor:pointer}
-.btn.dark{background:#22201D;color:var(--tag)}.btn.lite{background:transparent;color:#22201D}
-.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
-.gears{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center}
-.gears svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(6px 8px 0 rgba(34,32,29,.3))}
-</style>
-<section class="hero peg" aria-labelledby="h1">
-  <div class="wrap">
-    <div class="sign">
-      <h1 id="h1">Fynd som har gått igenom verkstaden.</h1>
-      <p>Begagnade klockor och teknikprylar. Allt öppnas, testas och prismärks för hand innan det hängs upp här.</p>
-      <div class="ctas"><a class="btn dark" href="#lager">Kolla väggen</a><a class="btn lite" href="#salj">Lämna in något</a></div>
-    </div>
-    <div class="gears"><svg id="gearsvg" viewBox="-260 -260 520 520" role="img" aria-label="Kugghjul som griper i varandra och snurrar när du scrollar"></svg></div>
-  </div>
-</section>
+<main id="topp">
+<section class="hero" aria-labelledby="h1"><div class="spalt">
+  <h1 id="h1">Fynd som har gått igenom verkstaden.</h1>
+  <p class="ingress">Begagnade klockor och teknikprylar. Allt öppnas, testas och prismärks för hand innan det läggs upp här.</p>
+  <div class="val"><a class="knapp ljus" href="#lager">Se lagret</a><a class="knapp" href="#salj">Lämna in något</a></div>
+</div></section>
 
-<style>
-#lager{padding:clamp(40px,6vw,80px) 0 0}
-.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
-.lhead h2{font-size:clamp(34px,4.6vw,54px)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.wall{border-top:6px solid #22201D;border-bottom:6px solid #22201D;padding:clamp(28px,4vw,56px) 0 clamp(36px,5vw,64px)}
-.tags{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:44px 28px}
-.tags li{position:relative;padding-top:40px;display:flex;justify-content:center}
-.hook{position:absolute;top:0;left:50%;width:18px;height:26px;margin-left:-9px;border:4px solid #3A3631;border-top:0;border-radius:0 0 12px 12px}
-.hook::before{content:"";position:absolute;top:-6px;left:-6px;width:14px;height:10px;background:#3A3631;border-radius:3px}
-.tag{width:100%;max-width:240px;background:var(--tag);color:#22201D;border-radius:6px 6px 10px 10px;clip-path:polygon(22% 0,78% 0,100% 13%,100% 100%,0 100%,0 13%);padding:44px 18px 18px;position:relative;transform-origin:50% -30px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);cursor:default}
-.tag::before{content:"";position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--board);box-shadow:0 0 0 4px #E3CF97}
-.tag::after{content:"";position:absolute;top:-30px;left:50%;width:2px;height:48px;background:var(--red);margin-left:-1px}
-.tags li:hover .tag,.tag:focus-within{animation:swing 1.6s cubic-bezier(.3,.6,.3,1)}
-@keyframes swing{0%{rotate:0}14%{rotate:7deg}32%{rotate:-5deg}50%{rotate:3deg}68%{rotate:-1.6deg}84%{rotate:.6deg}100%{rotate:0}}
-.tag img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block;margin-bottom:12px;border:2px solid #22201D}
-.tnm{font-weight:700;font-size:17px;line-height:1.3}
-.tsub{font-size:14px;color:#4E473E}
-.tmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tmeta span{font-size:13px;font-weight:600;border:1.5px solid #22201D;border-radius:999px;padding:2px 10px}
-.tprice{font:700 30px/1 Kalam,cursive;margin-top:12px;color:var(--red);white-space:nowrap}
-.del{font:500 13px "Instrument Sans";color:#4E473E;background:none;border:0;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:32px}
-.empty{display:none;place-items:center;text-align:center;gap:14px;padding:24px 16px 8px}
-.empty .hooks{display:flex;gap:56px}.empty .hooks i{position:relative;display:block;width:18px;height:26px;border:4px solid #3A3631;border-top:0;border-radius:0 0 12px 12px}
-.empty p{margin:0;background:var(--tag);color:#22201D;border:2.5px solid #22201D;padding:10px 18px;border-radius:6px;font:700 22px Kalam,cursive;transform:rotate(1deg)}
-.admin{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px}.admin[hidden]{display:none}
-.amsg{color:#22201D;font-weight:600}
-</style>
-<section id="lager" aria-labelledby="lh">
-  <div class="wrap lhead"><h2 id="lh">På väggen just nu</h2>
-    <div class="chips" role="group" aria-label="Filtrera"><button aria-pressed="true" data-f="alla">Allt</button><button aria-pressed="false" data-f="Klocka">Klockor</button><button aria-pressed="false" data-f="Teknik">Teknik</button></div></div>
-  <div class="wall peg"><div class="wrap">
-    <ul class="tags" id="tags"></ul>
-    <div class="empty" id="empty"><div class="hooks" aria-hidden="true"><i></i><i></i><i></i></div><p id="emptytxt">Krokarna fylls på snart.</p></div>
-    <div class="admin" id="admin" hidden><button type="button" class="btn dark" id="openAdd">Häng upp en ny vara</button><span class="amsg" id="amsg" role="status"></span></div>
-  </div></div>
-</section>
+<section id="lager" aria-labelledby="lh"><div class="spalt">
+  <div class="rubrikrad"><h2 id="lh">I lager just nu</h2>
+    <div class="filter" role="group" aria-label="Filtrera lagret"><button type="button" aria-pressed="true" data-f="alla">Allt</button><button type="button" aria-pressed="false" data-f="Klocka">Klockor</button><button type="button" aria-pressed="false" data-f="Teknik">Teknik</button></div></div>
+  <ul class="varor" id="varor"></ul>
+  <div class="tomt" id="tomt" role="status" hidden><p id="tomtext"></p><a href="#salj">Har du något att sälja?</a></div>
+</div></section>
 
-<style>
-dialog{border:3px solid #22201D;border-radius:10px;padding:0;width:min(560px,94vw);background:var(--tag);color:#22201D;box-shadow:10px 12px 0 rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(34,32,29,.65)}
-.dlg{padding:clamp(20px,3vw,30px);display:grid;gap:14px}
-.dlg h3{font-size:34px}
-label{display:grid;gap:6px;font-weight:600;font-size:15px}
-input,select,textarea{font:16px "Instrument Sans",sans-serif;background:#FFFBF0;color:#22201D;border:2px solid #22201D;border-radius:6px;padding:11px 13px;min-height:48px}
-textarea{min-height:96px;resize:vertical}
-.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
-.stars{display:flex;gap:6px}.stars button{width:44px;height:44px;border-radius:6px;border:2px solid #22201D;background:#FFFBF0;color:#22201D;font:700 16px "Instrument Sans";cursor:pointer}
-.stars button[aria-pressed=true]{background:#22201D;color:var(--tag)}
-.prev{width:84px;height:84px;border-radius:6px;object-fit:cover;display:none;border:2px solid #22201D}
-.dact{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
-.err{margin:0;color:#9E241B;font-weight:600}
-</style>
-
-<style>
-#salj{padding:clamp(48px,7vw,96px) 0}
-#salj .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,72px);align-items:start}
-#salj h2{font-size:clamp(34px,4.6vw,54px)}
-#salj .lead{font-size:18px;color:var(--mute);max-width:46ch}
-.steps{list-style:none;counter-reset:s;padding:0;margin:26px 0 0;display:grid;gap:16px}
-.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:14px}
-.steps li::before{content:counter(s);width:48px;height:48px;display:grid;place-items:center;border:2.5px solid var(--ink);border-radius:50%;font:700 22px Kalam,cursive}
-.steps strong{display:block;font-size:17px}.steps span{color:var(--mute)}
-.ticket{background:var(--tag);color:#22201D;border:3px solid #22201D;border-radius:8px;position:relative;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
-.ticket::before{content:"";position:absolute;left:-3px;right:-3px;top:62px;border-top:3px dashed #22201D}
-.ticket h3{font-size:26px;height:44px}
-.ok{display:none;background:#22201D;color:var(--tag);border-radius:6px;padding:12px 16px;font-weight:600;margin:0}
-.ticket.sent .ok{display:block}
-</style>
-<section id="salj"><div class="wrap">
-  <div>
-    <h2>Har du något som ligger och samlar damm?</h2>
-    <p class="lead">Vi köper klockor och teknik från privatpersoner, och tar hand om hela lager när ett företag stänger.</p>
-    <ol class="steps">
-      <li><span><strong>Fyll i verkstadslappen</strong><span>Beskriv saken och bifoga några bilder.</span></span></li>
-      <li><span><strong>Få ett bud</strong><span>Vi tittar på den och ger ett pris, helt utan förpliktelser.</span></span></li>
-      <li><span><strong>Få betalt</strong><span>Säg ja, så hämtar vi, tar emot paketet eller möts upp.</span></span></li>
-    </ol>
-  </div>
-  <form class="ticket" id="sell" novalidate>
+<section id="salj" aria-labelledby="sh"><div class="spalt">
+  <h2 id="sh">Har du något som ligger och samlar damm?</h2>
+  <p class="ingress">Vi köper klockor och teknik från privatpersoner, och tar hand om hela lager när ett företag stänger.</p>
+  <ol class="steg">
+    <li><strong>Fyll i verkstadslappen</strong><span>Beskriv saken och bifoga några bilder.</span></li>
+    <li><strong>Få ett bud</strong><span>Vi tittar på den och ger ett pris, helt utan förpliktelser.</span></li>
+    <li><strong>Få betalt</strong><span>Säg ja, så hämtar vi, tar emot paketet eller möts upp.</span></li>
+  </ol>
+  <form class="lapp" id="sell" novalidate>
     <h3>Verkstadslapp</h3>
     <label>Vad vill du sälja?<input name="vad" required placeholder="T.ex. gammal kamera från farfar"></label>
     <label>Typ<select name="typ"><option>Klocka</option><option>Teknikpryl</option><option>Ett helt lager (företag)</option></select></label>
     <label>Skick och historia<textarea name="om" placeholder="Fungerar den? Repor? Finns kartong och kvitto?"></textarea></label>
     <label>Bilder<input type="file" accept="image/*" multiple></label>
     <label>Din e-post<input type="email" name="mail" required placeholder="du@exempel.se"></label>
-    <button class="btn red" type="submit">Skicka lappen</button>
-    <p class="ok" role="status">Lappen är mottagen. Du får ett bud på mejlen.</p>
+    <button class="knapp ljus" type="submit">Skicka lappen</button>
+    <p class="klart" role="status">Lappen är mottagen. Du får ett bud på mejlen.</p>
   </form>
 </div></section>
 
-<style>
-#om{background:#22201D;color:#F1EADF;padding:clamp(48px,7vw,88px) 0}
-#om .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px}
-#om h3{font-size:28px;margin-bottom:8px;color:var(--tag)}#om p{margin:0;color:#CFC6B8}
-footer{background:#22201D;color:#A89E90;font-size:14px;border-top:1px solid #3A3631}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
-</style>
-<section id="om"><div class="wrap">
-  <div><h3>Öppnat och testat</h3><p>Batterier byts, knappar provas och allt som ska gå får gå en stund innan det hängs upp.</p></div>
-  <div><h3>Ärlig prislapp</h3><p>Repor, slitage och vad som följer med skrivs på lappen. Det du ser är det du får.</p></div>
-  <div><h3>Ett liv till</h3><p>Det mest hållbara du kan köpa är något som redan finns.</p></div>
+<section id="om" aria-labelledby="oh"><div class="spalt">
+  <h2 id="oh">Så går det till i verkstaden</h2>
+  <div class="loften">
+    <div><h3>Öppnat och testat</h3><p>Batterier byts, knappar provas och allt som ska gå får gå en stund innan det läggs upp.</p></div>
+    <div><h3>Ärlig prislapp</h3><p>Repor, slitage och vad som följer med står i beskrivningen. Det du ser är det du får.</p></div>
+    <div><h3>Ett liv till</h3><p>Det mest hållbara du kan köpa är något som redan finns.</p></div>
+  </div>
 </div></section>
-<footer><div class="wrap"><span>Urfyndverket · Lund</span><span>Innehar F-skatt</span></div></footer>
+</main>
+
+<footer><div class="spalt"><span>Urfyndverket, Lund</span><span>Innehar F-skatt</span></div></footer>
 
 <script>
-{
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// gear path: teeth n, pitch radius r
-const gearPath=(n,r,hole)=>{const m=2*r/n,ro=r+m,ri=r-1.25*m;let d='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n,s=Math.PI/n;const pts=[[ri,a-s*.5],[ro,a-s*.28],[ro,a+s*.28],[ri,a+s*.5],[ri,a+s*1.5]];pts.forEach(([R,t],j)=>{d+=(i===0&&j===0?'M':'L')+(R*Math.sin(t)).toFixed(1)+' '+(-R*Math.cos(t)).toFixed(1)})}d+='Z';if(hole){d+=`M${hole} 0A${hole} ${hole} 0 1 0 ${-hole} 0A${hole} ${hole} 0 1 0 ${hole} 0Z`}return d};
-const G=[{n:24,r:120,x:-60,y:-30,c:'#22201D',hole:26,ph:0},{n:12,r:60,x:120,y:-30,c:'#F2E3B8',hole:14,ph:.5},{n:16,r:80,x:-60+0,y:170,c:'#C8372D',hole:18,ph:.5},{n:10,r:50,x:120,y:-140-12,c:'#F2E3B8',hole:12,ph:0}];
-// place gears so they mesh: gear1 right of 0, gear2 below 0, gear3 above 1
-G[1].x=G[0].x+G[0].r+G[1].r;G[2].y=G[0].y+G[0].r+G[2].r;G[3].x=G[1].x;G[3].y=G[1].y-G[1].r-G[3].r;
-const svg=document.getElementById('gearsvg');
-svg.innerHTML=G.map((g,i)=>`<g transform="translate(${g.x} ${g.y})"><g id="g${i}"><path fill-rule="evenodd" d="${gearPath(g.n,g.r,g.hole)}" fill="${g.c}" stroke="#22201D" stroke-width="3"/>${[0,1,2,3,4].map(k=>g.r>70?`<circle r="${g.r*.12}" cx="${Math.sin(k*1.2566)*g.r*.55}" cy="${-Math.cos(k*1.2566)*g.r*.55}" fill="var(--board)" stroke="#22201D" stroke-width="2"/>`:'').join('')}</g><circle r="${g.hole*.55}" fill="#8A8278" stroke="#22201D" stroke-width="2"/></g>`).join('');
-document.getElementById('logog').innerHTML=`<path fill-rule="evenodd" fill="#F2E3B8" d="${gearPath(10,11,0)}"/>`;
-const els=G.map((g,i)=>document.getElementById('g'+i)),logo=document.getElementById('logog');
-// direction alternates along the chain: 0 -> 1,2 opposite; 1 -> 3 opposite
-const dir=[1,-1,-1,1];
-let target=0,cur=0,vel=0,idle=0,lastT=performance.now();
-addEventListener('scroll',()=>{target=scrollY*.35},{passive:true});
-function tick(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
-  if(!rm)idle+=dt*6;
-  // spring toward scroll angle (stiffness 120, damping 18)
-  const f=(target-cur)*120-vel*18;vel+=f*dt;cur+=vel*dt;
-  const base=cur+idle;
-  G.forEach((g,i)=>{const a=dir[i]*base*G[0].n/g.n+g.ph*360/g.n;els[i].setAttribute('transform',`rotate(${a.toFixed(2)})`)});
-  logo.setAttribute('transform',`rotate(${(base*2).toFixed(2)})`);
-  requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
-
-// lager
-let items=[],filt='alla',db=null,owner=false;
-const list=document.getElementById('tags'),empty=document.getElementById('empty'),amsg=document.getElementById('amsg');
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Number(n).toLocaleString('sv-SE');
-const render=()=>{const l=items.filter(i=>filt==='alla'||i.t===filt);
-  list.innerHTML=l.map((i,k)=>`<li><span class="hook" aria-hidden="true"></span><div class="tag" style="rotate:${(k%3-1)*1.5}deg">${/^bilder\/[\w.-]+$/.test(String(i.bild||''))?`<img src="${esc(i.bild)}" alt="" loading="lazy">`:''}<div class="tnm">${esc(i.n)}</div><div class="tsub">${esc(i.s)}</div><div class="tmeta"><span>${esc(i.ty)}</span><span>Skick ${+i.c||0}/5</span></div><div class="tprice">${esc(fmt(i.p))} kr</div>${owner?`<button class="del" data-id="${esc(i.id)}">Ta ner</button>`:''}</div></li>`).join('');
-  empty.style.display=l.length?'none':'grid';
-  document.getElementById('emptytxt').textContent=items.length?'Inget i den här kategorin just nu.':'Krokarna fylls på snart.'};
-render();
-document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));filt=b.dataset.f;render()}));
-list.addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b||!db||!owner)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Klicka igen för att ta ner';return}
-  try{await db.doc('lager/'+b.dataset.id).delete();amsg.textContent='Varan är nedtagen.'}catch(err){amsg.textContent='Kunde inte ta ner varan.'}});
-fetch('lager.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{items=Array.isArray(d)?d.map((x,k)=>({id:String(k),n:x.namn,s:x.beskrivning,t:x.kategori,ty:x.typ,p:x.pris,c:x.skick,bild:x.bild})):[];render()}).catch(()=>{amsg.textContent=''});
-const sell=document.getElementById('sell');
-sell.addEventListener('submit',e=>{e.preventDefault();if(!sell.checkValidity()){sell.reportValidity();return}sell.classList.add('sent')});
-}
+// Sidhuvudet får en mörk botten så fort man har lämnat första skärmen.
+{const top=document.getElementById('sidhuvud');const mark=()=>top.classList.toggle('rullad',scrollY>24);addEventListener('scroll',mark,{passive:true});mark()}
 </script>
+<script src="scen.js?v=2" defer></script>
+<script src="butik.js?v=1" defer></script>
 </body>
 </html>
