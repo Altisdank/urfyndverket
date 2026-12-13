@@ -535,6 +535,7 @@
     ctx.fillRect(0, ledgeY, W, H - ledgeY);
     ctx.fillStyle = 'rgba(255,226,170,.3)';
     ctx.fillRect(0, ledgeY, W, 1);
+    if (window.season) window.season.ledge(ctx, { W, H, ledgeY, candles });
     for (const c of candles) {
       const w = c.size, h = w * 0.36, x = c.x - w / 2, y = ledgeY - h;
       const tin = ctx.createLinearGradient(x, 0, x + w, 0);
@@ -624,6 +625,8 @@
     ctx.globalCompositeOperation = 'multiply';
     ctx.imageSmoothingEnabled = true;
     ctx.drawImage(lightCanvas, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+    if (window.season) window.season.peeker(ctx, { gears, P, W, H, columnEdge, clock, running });
     ctx.globalCompositeOperation = 'lighter';
     drawGlints();
     drawFlames();
