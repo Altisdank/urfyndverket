@@ -29,7 +29,7 @@
   // PACE är högsta farten, i grader per sekund för ett hjul med 24 kuggar, även vid ett snabbt svep.
   // PER_PIXEL är hur långt verket ska gå per scrollad pixel, BACKLOG hur mycket som får stå i kö
   // (resten av ett långt svep släpps), och SWING hur många grader av pendelns sving varje grad ger.
-  const PACE = 30, PER_PIXEL = 0.12, BACKLOG = 80, SWING = 2.4;
+  const PACE = 38, PER_PIXEL = 0.15, BACKLOG = 100, SWING = 2.4;
 
   // ---------- hjälpmedel ----------
   const seeded = seed => () => {
@@ -666,7 +666,7 @@
     }
     if (running) {
       clock += dt;
-      idle += dt * 6;
+      idle += dt * 7.5;
       if (!litFrom) litFrom = t;
       lit = Math.min(1, (t - litFrom) / 1800);
       // Verket går mot scrollens läge i sitt eget tempo. Farten mättas mjukt vid PACE, och den byggs
